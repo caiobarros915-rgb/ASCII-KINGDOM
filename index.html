@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,'Courier New',monospace;font-size:13px;overflow:hidden}
 body{background:radial-gradient(ellipse at 50% 0%,#1a1308 0%,#090705 70%)}
-#app{display:grid;grid-template-rows:auto minmax(0,1fr) 176px;height:100vh;gap:4px;padding:4px}
+#app{display:grid;grid-template-rows:auto minmax(0,1fr) 84px;height:100vh;gap:4px;padding:4px}
 .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);box-shadow:inset 0 0 0 1px #000,inset 0 0 18px #000a;position:relative;min-height:0;min-width:0}
 .ptitle{position:absolute;top:-8px;left:10px;background:var(--bg);padding:0 6px;color:var(--gold);font-weight:700;font-size:11px;letter-spacing:1px;z-index:3}
 #top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:7px 10px 6px;}
@@ -40,11 +40,11 @@ pre{margin:0;font-family:inherit}
 .tab{background:var(--btn);border:1px solid var(--line);border-bottom:none;color:var(--dim);padding:4px 7px;cursor:pointer;font:inherit;font-size:12px}
 .tab.on{background:var(--panel);color:var(--gold);border-color:var(--line2)}
 #tabBody{flex:1;overflow:auto;padding:8px 10px;border-top:1px solid var(--line2);margin:0 6px 6px}
-#bot{display:grid;grid-template-columns:262px minmax(0,1fr) 310px;gap:4px;min-height:0}
+#bot{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-height:0}
 #bot .panel{padding:14px 8px 6px;overflow:visible}
 pre.fm{margin:4px 0;font-size:12px;line-height:1.05}
 #mini{font-size:8px;line-height:1;white-space:pre;cursor:pointer;user-select:none}
-#log{height:100%;overflow:auto;font-size:12px;line-height:1.4}
+#log{height:100%;padding-right:150px;overflow:auto;font-size:12px;line-height:1.4}
 #log div{border-bottom:1px dotted #2b2210;padding:1px 0}
 #log .t{color:var(--dim)}
 #tut{font-size:12px;line-height:1.45;overflow:auto;height:100%}
@@ -92,7 +92,7 @@ textarea{width:100%;height:120px;font-size:11px}
 .roster{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px}
 .roster div{white-space:pre}
 .turnA,.turnD{padding:1px 8px;border:1px solid var(--gold);color:var(--gold)}
-@media(max-width:1100px){#main{grid-template-columns:1fr 330px}#bot{grid-template-columns:200px 1fr 240px}}
+@media(max-width:1100px){#main{grid-template-columns:1fr 330px}}
 @media(max-width:820px){
  body{overflow:auto}#app{height:auto;grid-template-rows:auto auto auto}#main{grid-template-columns:1fr}#mapWrap{height:56vh;flex:none}#selPanel{max-height:none}#tabBody{max-height:60vh}#bot{grid-template-columns:1fr;height:auto}#bot .panel{height:170px}
  .bat{grid-template-columns:1fr}.bat .bhead,#blog{grid-column:1}#bgrid{font-size:10px}
@@ -105,23 +105,50 @@ textarea{width:100%;height:120px;font-size:11px}
 #map{touch-action:none}
 @media(pointer:coarse){button{min-height:34px}.tab{padding:8px 10px}}
 @media(max-width:1250px){#bstage{font-size:11px}}@media(max-width:900px){#bstage{font-size:7px}}
+body.hc{--bg:#000;--panel:#000;--panel2:#050505;--txt:#ffffff;--dim:#d0d0d0;--gold:#ffe066;--line:#cfcfcf;--line2:#fff;--btn:#1d1d1d;--btnh:#444;--green:#9dff6a;--red:#ff8a80;--blue:#9fd0ff}
+body.hc #map{filter:contrast(1.3) brightness(1.25)}
+body.hc #map.night{filter:contrast(1.3) brightness(.9)}
+body.hc #map.dusk{filter:contrast(1.3) brightness(1.05)}
+body.big{font-size:16px}
+body.big #map{font-size:18px}
+body.big #main{grid-template-columns:minmax(0,1fr) 450px}
+body.big #app{grid-template-rows:auto minmax(0,1fr) 100px}
+body.big button,body.big .tab{font-size:15px}
+body.rm *{transition:none!important;animation:none!important}
+#miniWrap{position:absolute;left:6px;bottom:6px;background:#0a0805e6;border:1px solid var(--line2);padding:2px 4px 3px;z-index:4}
+#miniWrap .mh{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--gold);letter-spacing:1px;margin-bottom:1px}
+#miniWrap .mh button{padding:0 5px;margin:0;font-size:10px;line-height:14px}
+#miniShow{position:absolute;left:6px;bottom:6px;z-index:4;display:none}
+body.nomini #miniWrap{display:none}body.nomini #miniShow{display:block}
+#advBtn{position:absolute;right:8px;top:12px;z-index:3}
+#advPop{position:fixed;right:12px;bottom:96px;width:370px;max-width:calc(100vw - 24px);max-height:48vh;overflow:auto;padding:16px 10px 8px;display:none;z-index:45;box-shadow:0 0 30px #000}
+#advPop.on{display:block}
+#tut{height:auto}
+#tabs{flex-wrap:nowrap;gap:3px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 1 0;min-width:0;padding:3px 2px 2px;line-height:1.1}
+.tab i{font-style:normal;font-size:15px;font-weight:700;letter-spacing:-1px}
+.tab span{font-size:10px}
+#menubar{display:flex;gap:2px;align-items:center;position:relative}
+#morePop{position:absolute;right:0;top:100%;margin-top:4px;background:#14100b;border:1px solid var(--line2);box-shadow:0 0 24px #000;padding:6px;z-index:60;display:none;grid-template-columns:1fr 1fr;gap:3px;min-width:260px}
+#morePop.on{display:grid}
+#morePop button{text-align:left;margin:0;padding:6px 8px}
+@media(max-width:820px){#morePop{right:auto;left:0}#advPop{right:6px;left:6px;width:auto;bottom:6px}#miniWrap{transform-origin:left bottom;transform:scale(.8)}}
 </style>
 </head>
 <body>
 <div id="app">
  <header id="top" class="panel"><span id="title">&#9812; ASCII KINGDOMS</span><span id="resbar" class="row" style="gap:6px 14px"></span><span class="spacer"></span><span id="clock"></span><span id="speedbar"></span><span id="menubar"></span></header>
  <main id="main">
-  <section id="mapPanel" class="panel"><div class="ptitle">[ WORLD MAP ]</div><div id="mapWrap"><pre id="map"></pre></div><div id="mapbar"></div></section>
+  <section id="mapPanel" class="panel"><div class="ptitle">[ WORLD MAP ]</div><div id="mapWrap"><pre id="map"></pre><div id="miniWrap"><div class="mh"><span>OVERVIEW</span><button data-act="minihide" title="Hide overview">x</button></div><pre id="mini"></pre></div><button id="miniShow" data-act="minihide" title="Show overview">Map</button></div><div id="mapbar"></div></section>
   <aside id="side">
    <section id="selPanel" class="panel"><div class="ptitle">[ SELECTED ]</div><div id="sel"></div></section>
    <section id="tabPanel" class="panel"><div id="tabs"></div><div id="tabBody"></div></section>
   </aside>
  </main>
  <footer id="bot">
-  <section class="panel"><div class="ptitle">[ OVERVIEW ]</div><pre id="mini"></pre></section>
-  <section class="panel"><div class="ptitle">[ EVENT LOG ]</div><div id="log"></div></section>
-  <section class="panel"><div class="ptitle">[ ADVISOR ]</div><div id="tut"></div></section>
+  <section class="panel"><div class="ptitle">[ EVENT LOG ]</div><div id="log"></div><button id="advBtn" data-act="adv"></button></section>
  </footer>
+ <div id="advPop" class="panel"><div class="ptitle">[ ADVISOR ]</div><div id="tut"></div></div>
 </div>
 <div id="overlay"><div class="modal" id="modal"></div></div>
 <div id="battleOv"><div class="bat" id="bat"></div></div>
@@ -130,7 +157,7 @@ textarea{width:100%;height:120px;font-size:11px}
 /* ====================================================================
    ASCII KINGDOMS - core logic (no DOM access in this part)
    ==================================================================== */
-const W=242,H=146,BW=30,BH=13;
+let W=242,H=146;const BW=30,BH=13;const MAPSIZES={normal:[242,146],large:[322,194]};
 const RES=['gold','wood','stone','iron','food'];
 const RNAME={gold:'Gold',wood:'Wood',stone:'Stone',iron:'Iron',food:'Food'};
 const TERR=[
@@ -168,7 +195,7 @@ const BLD={
  wall:{n:'Wall',ch:'#',cost:{stone:60},hp:200,w:0,d:'Each section strengthens the castle wall & gate in battle.'},
  tower:{n:'Watchtower',ch:'I',cost:{wood:30,stone:80},hp:160,w:0,d:'Shoots nearby raiders, fires in sieges, claims land (radius 4).'},
  workshop:{n:'Workshop',ch:'W',cost:{wood:100,stone:40,iron:40,gold:50},hp:140,w:0,d:'Builds catapult crews to break walls.'},
- port:{n:'Port',ch:'P',cost:{wood:90,stone:40,gold:60},hp:120,w:1,d:'Harbour on the coast (may be founded up to 25 tiles from your castle). Armies beside it can sail. +2 gold per level.'},
+ port:{n:'Port',ch:'P',cost:{wood:90,stone:40,gold:60},hp:120,w:1,d:'Harbour on the coast (may be founded far from your castle). Armies beside it can sail. +2 gold per level.'},
  market:{n:'Market',ch:'$',cost:{wood:80,stone:30,gold:100},hp:100,w:2,d:'Enables trading, adds gold income, attracts caravans.'}
 };
 const BORDER=['house','farm','lumber','mine','barracks','wall','tower','workshop','market','port'];
@@ -229,17 +256,22 @@ function blob(terr,cx,cy,r,type,rng,soft){
   if(d<=r)terr[y*W+x]=type;
  }
 }
-function genWorld(seed){
+function genWorld(seed,T){
+ T=T||'standard';const AR=W*H/35332;
  const rng=mulberry32(seed);
  const n1=noise2(rng),n2=noise2(rng),n3=noise2(rng),n4=noise2(rng);
  const h=new Float32Array(W*H),terr=new Uint8Array(W*H);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  let v=.55*n1(x/16,y/16)+.3*n2(x/7,y/7)+.15*n3(x/3.3,y/3.3);
+  let v=.55*n1(x/16,y/16)+.3*n2(x/7,y/7)+.15*n3(x/3.3,y/3.3);if(T==='archipelago')v*=.3;
   const ex=Math.abs(x/(W-1)*2-1),ey=Math.abs(y/(H-1)*2-1);
-  v-=Math.pow(Math.max(ex,ey),4)*.45;h[y*W+x]=v;
+  v-=Math.pow(Math.max(ex,ey),4)*(T==='archipelago'?.9:.45);
+  if(T==='continents')v-=1.15*Math.exp(-Math.pow((x/(W-1)-.5)/.05,2));
+  else if(T==='river')v-=1.2*Math.exp(-Math.pow((x/(W-1)-.5+.05*Math.sin(y/13)+.03*Math.sin(y/5.3))/.014,2));
+  else if(T==='archipelago'){for(const a of [[.25,.27],[.75,.27],[.25,.73],[.75,.73]]){const dx=(x/(W-1)-a[0])*W,dy=(y/(H-1)-a[1])*H*1.5;v+=1.15*Math.exp(-(dx*dx+dy*dy)/(2*Math.pow(W*.05,2)));}}
+  h[y*W+x]=v;
  }
  const s=Float32Array.from(h).sort(),q=p=>s[Math.floor(p*(s.length-1))];
- const tw=q(.2),th=q(.84),tm=q(.935);
+ const tw=q(T==="archipelago"?.8:.2),th=q(T==='archipelago'?.93:.84),tm=q(T==='archipelago'?.975:.935);
  for(let i=0;i<W*H;i++){const v=h[i];terr[i]=v<tw?0:v>tm?4:v>th?3:1;}
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(terr[i]===1&&n4(x/5,y/5)*.8+n3(x/2,y/2)*.2>.58)terr[i]=2;}
  const anchors=[[.25,.27],[.75,.27],[.25,.73],[.75,.73]];
@@ -255,16 +287,22 @@ function genWorld(seed){
   for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)terr[(p.y+y)*W+p.x+x]=1;
  }
  // connectivity: carve bridges
- for(let pass=0;pass<4;pass++){
-  const seen=new Uint8Array(W*H),st=[pos[0].y*W+pos[0].x];seen[st[0]]=1;
-  while(st.length){const c=st.pop(),cx=c%W,cy=(c/W)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const ni=ny*W+nx;if(!seen[ni]&&terr[ni]!==0){seen[ni]=1;st.push(ni);}}}
-  let ok=true;
-  for(let i=1;i<4;i++){const p=pos[i];if(seen[p.y*W+p.x])continue;ok=false;
-   let x=p.x,y=p.y;while(x!==pos[0].x||y!==pos[0].y){x+=Math.sign(pos[0].x-x);y+=Math.sign(pos[0].y-y);for(let oy=0;oy<2;oy++)for(let ox=0;ox<2;ox++){const k=(y+oy)*W+x+ox;if(k<W*H&&terr[k]===0)terr[k]=1;}}}
-  if(ok)break;
+ const grp=p=>T==='continents'?(p.x<W/2?0:1):0;
+ if(T!=='archipelago'){
+  const roots={};for(const p of pos){const g=grp(p);if(!roots[g])roots[g]=p;}
+  for(let pass=0;pass<4;pass++){
+   let ok=true;
+   for(const g in roots){
+    const r=roots[g],seen=new Uint8Array(W*H),st=[r.y*W+r.x];seen[st[0]]=1;
+    while(st.length){const c=st.pop(),cx=c%W,cy=(c/W)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const ni=ny*W+nx;if(!seen[ni]&&terr[ni]!==0){seen[ni]=1;st.push(ni);}}}
+    for(const p of pos){if(grp(p)!=g||p===r||seen[p.y*W+p.x])continue;ok=false;
+     let x=p.x,y=p.y;while(x!==r.x||y!==r.y){x+=Math.sign(r.x-x);y+=Math.sign(r.y-y);for(let oy=0;oy<2;oy++)for(let ox=0;ox<2;ox++){const k=(y+oy)*W+x+ox;if(k<W*H&&terr[k]===0)terr[k]=1;}}}
+   }
+   if(ok)break;
+  }
  }
  const treasures=[];let tries=0;
- while(treasures.length<120&&tries++<8000){
+ while(treasures.length<Math.round(120*AR)&&tries++<9000){
   const x=ri(3,W-4),y=ri(3,H-4);if(terr[y*W+x]===0||terr[y*W+x]===4)continue;
   if(pos.some(p=>cheb(p.x,p.y,x,y)<11))continue;if(treasures.some(t=>cheb(t.x,t.y,x,y)<6))continue;
   const big=rng()<.3;treasures.push({x,y,gold:big?ri(120,220):ri(50,110),wood:ri(0,60),stone:ri(0,50),iron:big?ri(30,70):ri(0,30),food:0,taken:false});
@@ -281,10 +319,12 @@ function newGame(opts){
  opts=opts||{};
  const seed=opts.seed?(parseInt(opts.seed,10)||hashStr(String(opts.seed))):Math.floor(Math.random()*1e9);
  const diff=clamp(opts.diff==null?1:opts.diff,0,3),D=DIFFS[diff];
- const w=genWorld(seed);
- G={v:2,seed,diff,turn:0,nid:1,name:opts.name||'Aurelia',terr:w.terr,fog:new Uint8Array(W*H),vis:new Uint8Array(W*H),own:new Int8Array(W*H).fill(-1),
+ const mode={map:opts.map||'standard',size:MAPSIZES[opts.size]?opts.size:'normal',ch:opts.ch||null,daily:opts.daily||null};
+ W=MAPSIZES[mode.size][0];H=MAPSIZES[mode.size][1];
+ const w=genWorld(seed,mode.map);
+ G={v:2,mode,seed,diff,turn:0,nid:1,name:opts.name||'Aurelia',terr:w.terr,fog:new Uint8Array(W*H),vis:new Uint8Array(W*H),own:new Int8Array(W*H).fill(-1),
   kingdoms:[],armies:[],treasures:w.treasures,log:[],dipl:[],op:[],warStart:{},bAt:new Map(),tmap:new Map(),mem:new Array(W*H),bq:[],activeBattle:null,
-  over:false,won:{},allyDays:0,aidCd:0,prices:{wood:1,stone:1,iron:1,food:1},alerted:{},speedBoost:0,tut:{on:!!opts.tutorial,step:0},stats:{battles:0,won:0,conquered:0,raids:0},pois:[],pAt:new Map(),road:new Uint8Array(W*H),routes:[],hist:[],camp:opts.camp||null};
+  over:false,won:{},allyDays:0,aidCd:0,prices:{wood:1,stone:1,iron:1,food:1},alerted:{},speedBoost:0,tut:{on:!!opts.tutorial,step:0},stats:{battles:0,won:0,conquered:0,raids:0},quests:[],qoff:{},pois:[],pAt:new Map(),road:new Uint8Array(W*H),routes:[],hist:[],camp:opts.camp||null};
  const names=REALMS.slice().sort(()=>rnd()-.5).slice(0,3);
  const k0=mkK(0,G.name,'You, the Sovereign','player');
  G.kingdoms.push(k0);
@@ -444,7 +484,7 @@ function refund(k,cost,f){for(const r in cost)k.res[r]=Math.min(resCap(k,r),k.re
 function costStr(cost,mult){return Object.keys(cost).map(r=>Math.ceil(cost[r]*(mult||1))+RNAME[r][0].toLowerCase()).join(' ');}
 
 function bcost(k,type){if(type==='lumber'&&!k.bld.some(b=>b.type==='lumber'))return {gold:45};return BLD[type].cost;}
-function portFree(k,type,i){if(type!=='port'||G.own[i]!==-1)return false;const x=i%W,y=(i/W)|0;for(const c of k.castles)if(cheb(c.x,c.y,x,y)<=25)return true;return false;}
+function portFree(k,type,i){if(type!=='port'||G.own[i]!==-1)return false;const x=i%W,y=(i/W)|0;for(const c of k.castles)if(cheb(c.x,c.y,x,y)<=Math.round(W*.2))return true;return false;}
 function canPlace(k,type,x,y){
  if(x<1||y<1||x>=W-1||y>=H-1)return false;
  if(x+1>=W-1||y+1>=H-1)return false;
@@ -461,7 +501,7 @@ function whyNotBuild(k,type,x,y){
  if(x+1>=W-1||y+1>=H-1)return 'Out of bounds';
  for(const i of [y*W+x,y*W+x+1,(y+1)*W+x,(y+1)*W+x+1]){const t=G.terr[i];
   if(t!==1&&t!==3&&!(type==='lumber'&&t===2)&&!(type==='mine'&&t===4))return 'Needs a 2x2 patch of open land ('+TERR[t].n.toLowerCase()+' in the way)';
-  if(G.own[i]!==k.id&&!portFree(k,type,i))return type==='port'?'A Port can be founded on free coast within 25 tiles of your castle':'Needs 2x2 tiles inside your territory';
+  if(G.own[i]!==k.id&&!portFree(k,type,i))return type==='port'?'A Port can be founded on free coast within '+Math.round(W*.2)+' tiles of your castle':'Needs 2x2 tiles inside your territory';
   if(G.bAt.has(i))return 'Tile occupied';
   if(G.tmap.has(i))return 'Treasure here - claim it with an army first';}
  if(type==='lumber'&&forestCount(x,y,2)<1)return 'Needs a forest within 2 tiles';
@@ -1409,6 +1449,8 @@ function raiderOrders(){
  }
 }
 function spawnRaid(power){
+ if(G.mode&&G.mode.ch==='sandbox')return null;
+ if(G.mode&&G.mode.ch==='survive')power*=1.35;
  const k0=G.kingdoms[0],c=k0.castles[0];if(!c)return null;
  for(let tr=0;tr<60;tr++){
   const ang=rnd()*Math.PI*2,r=17+rnd()*8,x=Math.round(c.x+Math.cos(ang)*r),y=Math.round(c.y+Math.sin(ang)*r*.7);
@@ -1427,7 +1469,7 @@ function rollEvents(){
  const k=G.kingdoms[0];if(!k.alive||G.turn<24)return;
  const day=Math.floor(G.turn/4),night=G.turn%4===3,D=DIFFS[G.diff];
  if(rnd()>.04+(night?.012:0))return;
- const c=cnt(k),ev=[['raid',day>=8?3+(night?2:0)+(day>15?1:0):0],['treasure',2],['harvest',c.farm?1.5:0],['drought',c.farm?1.2:0],['caravan',c.market?3:1],['merc',day>8?1.4:0],['rebel',k.happy<30?6:0]];
+ const c=cnt(k),ev=[['raid',(G.mode&&G.mode.ch==='sandbox')?0:(day>=8?3+(night?2:0)+(day>15?1:0):0)*((G.mode&&G.mode.ch==='survive')?2.2:1)],['treasure',2],['harvest',c.farm?1.5:0],['drought',c.farm?1.2:0],['caravan',c.market?3:1],['merc',day>8?1.4:0],['rebel',k.happy<30?6:0]];
  let tot=0;for(const e of ev)tot+=e[1];let r=rnd()*tot,pickE='raid';for(const e of ev){r-=e[1];if(r<=0){pickE=e[0];break;}}
  if(pickE==='raid'){
   const a=spawnRaid(2+day/7*(.6+D.st*.4)+soldiers(k)*.15);
@@ -1495,26 +1537,28 @@ function victoryCheck(){
  const k=G.kingdoms[0],ais=G.kingdoms.filter(x=>x.id>0&&x.id<4&&x.alive);
  if(ais.length&&ais.every(a=>G.dipl[0][a.id]==='ally'))G.allyDays++;else G.allyDays=0;
  let v=null;
- if(!ais.length)v='conquest';
+ if(G.mode&&G.mode.ch==='survive'&&G.turn>=400&&!G.won.survival)v='survival';
+ else if(!ais.length)v='conquest';
  else if(castleLvl(k)>=5&&totalPop(k)>=140&&k.res.gold>=1500)v='prosperity';
  else if(Object.keys(k.tech).length>=Object.keys(TECH).length)v='scholar';
  else if(G.allyDays>=12)v='diplomacy';
  if(v&&!G.won[v]){G.won[v]=1;if(HOOK.victory)HOOK.victory(v);}
 }
 /* ====================== SAVE / LOAD ====================== */
-const SAVE_KEYS=['v','seed','diff','turn','nid','name','kingdoms','armies','treasures','dipl','op','warStart','over','won','allyDays','aidCd','prices','alerted','tut','stats','pois','routes','hist','camp'];
+const SAVE_KEYS=['v','seed','diff','turn','nid','name','kingdoms','armies','treasures','dipl','op','warStart','over','won','allyDays','aidCd','prices','alerted','tut','stats','mode','quests','qoff','pois','routes','hist','camp'];
 function saveString(){
  const o={};for(const k of SAVE_KEYS)o[k]=G[k];
- o.road=Array.from(G.road).join('');o.terr=Array.from(G.terr).join('');o.fog=Array.from(G.fog).join('');o.log=G.log.slice(0,60);
+ o.W=W;o.H=H;o.road=Array.from(G.road).join('');o.terr=Array.from(G.terr).join('');o.fog=Array.from(G.fog).join('');o.log=G.log.slice(0,60);
  return JSON.stringify(o);
 }
 function loadString(s){
  const o=JSON.parse(s);
+ if(o&&o.W){W=o.W;H=o.H;}else if(o){W=242;H=146;}
  if(!o||o.v!==2||!o.terr||o.terr.length!==W*H)throw new Error('Not a valid save');
  const terr=new Uint8Array(W*H),fog=new Uint8Array(W*H);
  for(let i=0;i<W*H;i++){terr[i]=o.terr.charCodeAt(i)-48;fog[i]=o.fog.charCodeAt(i)-48;}
  const road=new Uint8Array(W*H);if(o.road&&o.road.length===W*H)for(let i=0;i<W*H;i++)road[i]=o.road.charCodeAt(i)-48;
- G=Object.assign({pois:[],routes:[],hist:[],camp:null},o,{road,pAt:new Map(),terr,fog,vis:new Uint8Array(W*H),own:new Int8Array(W*H).fill(-1),bAt:new Map(),tmap:new Map(),mem:new Array(W*H),bq:[],activeBattle:null,log:o.log||[]});
+ G=Object.assign({pois:[],routes:[],hist:[],camp:null,mode:{map:'standard',size:'normal',ch:null},quests:[],qoff:{}},o,{road,pAt:new Map(),terr,fog,vis:new Uint8Array(W*H),own:new Int8Array(W*H).fill(-1),bAt:new Map(),tmap:new Map(),mem:new Array(W*H),bq:[],activeBattle:null,log:o.log||[]});
  rebuildIndex();recalcTerritory();
  for(let i=0;i<W*H;i++)if(G.fog[i])G.mem[i]=glyphStatic(i%W,(i/W)|0);
  updateVision();lifeInit();
@@ -1533,7 +1577,7 @@ const MERCS=[
 function placePois(seed){
  const rng=mulberry32((seed^0x5bd1e995)>>>0),pois=[],cs=[];
  for(const k of G.kingdoms)for(const c of k.castles)cs.push(c);
- const want=[['village',22],['ruins',10],['camp',8],['lair',16]];
+ const AR=W*H/35332,want=[['village',22],['ruins',10],['camp',8],['lair',(G.mode&&G.mode.ch==='sandbox')?4:16]].map(a=>[a[0],Math.round(a[1]*AR)]);
  for(const [t,n] of want){
   let tries=0,made=0;
   while(made<n&&tries++<4000){
@@ -1573,9 +1617,10 @@ function poiArrive(a){
  const k=G.kingdoms[a.owner];
  if(p.t==='village'&&p.owner!==a.owner&&(p.owner<0||atWar(a.owner,p.owner))){
   p.owner=a.owner;recalcTerritory();
-  if(a.owner===0){G.stats.villages=(G.stats.villages||0)+1;log('Your troops claim the village! It brings gold and food each turn and extends your borders.','gold');if(HOOK.sfx)HOOK.sfx('coin');}
- }else if(p.t==='ruins'&&!p.used&&a.owner===0)ruinsEvent(a,p);
- else if(p.t==='camp'&&a.owner===0&&G.turn>=p.cd){p.cd=G.turn+12;campOffer(a,p);}
+  if(a.owner===0){questOffer('heir',p);G.stats.villages=(G.stats.villages||0)+1;log('Your troops claim the village! It brings gold and food each turn and extends your borders.','gold');if(HOOK.sfx)HOOK.sfx('coin');}
+ }else if(p.t==='ruins'&&p.vault&&!p.used&&a.owner===0)questVault(a,p);
+ else if(p.t==='ruins'&&!p.used&&a.owner===0){ruinsEvent(a,p);questOffer('relics',p);}
+ else if(p.t==='camp'&&a.owner===0&&G.turn>=p.cd){p.cd=G.turn+12;campOffer(a,p);questOffer('debt',p);}
 }
 function ruinsEvent(a,p){
  p.used=1;const k=G.kingdoms[0],r=rnd();G.stats.ruins=(G.stats.ruins||0)+1;
@@ -1719,7 +1764,7 @@ function worldTurn(){
   }
  }
  if(T%4===0)snapshot();
- if(typeof campTurn==='function')campTurn();
+ questTurn();if(typeof campTurn==='function')campTurn();
 }
 function snapshot(){
  const day=Math.floor(G.turn/4),row={d:day,p:[],g:[],w:[],c:[],b:[]};
@@ -1792,6 +1837,68 @@ function overlayArt0(x,y,Z){
  if(G.road&&G.road[i]&&G.terr[i]!==0)return [ROADART[Z],'#c9a46a',0];
  return null;
 }
+
+/* ====================== QUESTS ====================== */
+function giveRes(k,r){for(const t in r)k.res[t]=Math.min(resCap(k,t),k.res[t]+r[t]);}
+function poiById(id){return G.pois.find(p=>p.id===id);}
+function armyOn(x,y){return G.armies.some(a=>a.owner===0&&a.units.length&&!a.sea&&a.x===x&&a.y===y);}
+const QDEF={
+ heir:{n:'The Lost Heir',
+  offer:'Villagers whisper of a noble child, the last heir of an old house, held captive by bandits. Free the heir and bring them to safety, and the grateful house will reward you.',
+  setup(q,p){let best=null,bd=999;for(const l of G.pois)if(l.t==='lair'&&!l.cleared){const d=cheb(l.x,l.y,p.x,p.y);if(d<bd){bd=d;best=l;}}if(!best)return false;q.lair=best.id;q.vx=p.x;q.vy=p.y;q.tx=best.x;q.ty=best.y;return true;},
+  steps:[
+   {text:q=>'Defeat the bandits at the lair ('+q.tx+','+q.ty+') to free the heir.',ok:q=>{const l=poiById(q.lair);return !l||l.cleared;},
+    reward:q=>{giveRes(G.kingdoms[0],{gold:100});q.tx=q.vx;q.ty=q.vy;return 'The heir is free! +100 gold.';}},
+   {text:q=>'Escort the heir: march an army onto the village at ('+q.vx+','+q.vy+').',ok:q=>armyOn(q.vx,q.vy),
+    reward:q=>{giveRes(G.kingdoms[0],{gold:150});addUnit(G.kingdoms[0],'knight');addUnit(G.kingdoms[0],'knight');return 'The heir\'s house sends two knights and 150 gold!';}}]},
+ debt:{n:'The Merchant\'s Debt',
+  offer:'A mercenary captain says a merchant guild owes him a fortune and refuses to deal with unpaved realms. Open a trade route and pave a road, and he will pay you a finder\'s fee.',
+  setup(q){q.b0=roadCount();return true;},
+  steps:[
+   {text:q=>'Open a trade route with any rival (World tab).',ok:q=>G.routes.some(r=>r.owner===0),reward:q=>{giveRes(G.kingdoms[0],{gold:120});q.b0=roadCount();return 'The guild takes notice: +120 gold.';}},
+   {text:q=>'Pave 20 more road tiles ('+Math.max(0,roadCount()-q.b0)+'/20).',ok:q=>roadCount()-q.b0>=20,reward:q=>{giveRes(G.kingdoms[0],{gold:160,iron:40,stone:40});return 'The merchants pay in full: +160 gold, +40 iron, +40 stone.';}}]},
+ relics:{n:'Seeker of Relics',
+  offer:'Among the ruins your scouts find a carved map. It speaks of a hidden vault and of two other ruins that hold its keys. Explore them, then find the vault.',
+  setup(q){q.b0=G.stats.ruins||0;return true;},
+  steps:[
+   {text:q=>'Explore 2 more ruins ('+Math.min(2,(G.stats.ruins||0)-q.b0)+'/2).',ok:q=>(G.stats.ruins||0)-q.b0>=2,
+    reward:q=>{const v=placePoiNear('ruins',G.kingdoms[0],22,60);if(!v){giveRes(G.kingdoms[0],{gold:250});q.vault=-1;return 'The map is complete, but the vault is lost to the sands. +250 gold.';}v.vault=1;q.vault=v.id;q.tx=v.x;q.ty=v.y;return 'The keys are found! The vault is marked on your map.';}},
+   {text:q=>q.vault<0?'-':'Reach the hidden vault at ('+q.tx+','+q.ty+').',ok:q=>q.vault<0||(poiById(q.vault)&&poiById(q.vault).used),
+    reward:q=>{return 'The vault is yours.';}}]},
+ sea:{n:'The Drowned Treasure',
+  offer:'Your new harbour attracts an old sailor. He swears a galleon sank on a distant shore, its hold full of gold. Sail an army to the spot and dig it up.',
+  setup(q){const k=G.kingdoms[0],pt=k.bld.find(b=>b.type==='port');if(!pt)return false;
+   for(let tr=0;tr<600;tr++){const x=ri(3,W-4),y=ri(3,H-4);if(G.terr[y*W+x]===0||G.terr[y*W+x]===4)continue;if(!waterNear(x-1,y-1,1))continue;const d=cheb(pt.x,pt.y,x,y);if(d<25||d>90||G.bAt.has(y*W+x)||G.pAt.has(y*W+x)||G.tmap.has(y*W+x))continue;
+    if(G.kingdoms.some(o=>o.castles.some(c=>cheb(c.x,c.y,x,y)<12)))continue;if(!seaPath(pt,x,y))continue;
+    const t={x,y,gold:320,wood:80,stone:80,iron:50,food:0,taken:false};G.treasures.push(t);G.tmap.set(y*W+x,t);q.tx=x;q.ty=y;q.tr=t;return true;}
+   return false;},
+  steps:[{text:q=>'Sail an army to the shipwreck at ('+q.tx+','+q.ty+') and dig up the treasure.',ok:q=>{const t=G.treasures.find(t=>t.x===q.tx&&t.y===q.ty);return !t||t.taken;},reward:q=>'The sailor was right! The galleon\'s gold is yours.'}]}
+};
+function questOffer(key,p){
+ if(!G.qoff)G.qoff={};if(G.qoff[key]||!QDEF[key])return;G.qoff[key]=1;
+ const d=QDEF[key];
+ ask({title:'QUEST: '+d.n.toUpperCase(),art:ART.scroll,text:d.offer,buttons:[
+  {label:'Accept',cls:'gold',fn:()=>{const q={k:key,s:0,done:0};if(d.setup(q,p)){G.quests.push(q);log('Quest begun: '+d.n+'.','gold');if(HOOK.sfx)HOOK.sfx('gold');}else log('The quest leads nowhere. Perhaps another time.','info');if(HOOK.render)HOOK.render();}},
+  {label:'Not now'}]});
+}
+function questText(q){const d=QDEF[q.k];return q.done?'Complete':d.steps[q.s].text(q);}
+function questTurn(){
+ if(!G.quests)G.quests=[];if(G.turn%2)return;
+ if(!G.qoff)G.qoff={};
+ if(!G.qoff.sea&&G.kingdoms[0].bld.some(b=>b.type==='port'))questOffer('sea');
+ for(const q of G.quests){
+  if(q.done)continue;const d=QDEF[q.k],st=d.steps[q.s];
+  if(st.ok(q)){const msg=st.reward(q);q.s++;log(d.n+': '+msg,'gold');if(HOOK.sfx)HOOK.sfx('gold');
+   if(q.s>=d.steps.length){q.done=1;G.stats.quests=(G.stats.quests||0)+1;log('Quest complete: '+d.n+'!','gold');}}
+ }
+}
+function questVault(a,p){
+ if(p.used)return;p.used=1;const k=G.kingdoms[0];giveRes(k,{gold:300,iron:60,stone:60});
+ const ids=Object.keys(TECH).filter(id=>!k.tech[id]);let t='';if(ids.length){const id=pick(ids);k.tech[id]=1;t=' and the knowledge of '+TECH[id].n;}
+ log('The vault opens: +300 gold, iron, stone'+t+'!','gold');
+ const n=clamp(4+Math.floor(G.turn/40),4,10),e=mkArmy(4,a.x+1,a.y,'raid','Vault Guardians');e.ttl=40;e.tk=0;for(let i=0;i<n;i++)e.units.push({t:pick(['spear','sword','archer']),f:1});
+ ask({title:'The Hidden Vault',art:ART.scroll,text:'Gold, iron and stone gleam in the dark'+t+'. But the vault\'s guardians are awake!',buttons:[{label:'To arms!',cls:'gold'}]});
+}
 /* ====================== CAMPAIGN ====================== */
 const MISSIONS=[
  {n:'A Humble Beginning',seed:7101,diff:0,days:70,tut:true,simple:true,
@@ -1810,6 +1917,18 @@ const MISSIONS=[
   intro:'The sea is a road no rival guards. Build a Port, sail an army across the waves and seize a rival castle.',
   bonus:{wood:120,stone:80,gold:120,iron:40},
   obj:[['Build a Port',g=>[g.kingdoms[0].bld.filter(b=>b.type==='port').length,1]],['Sail an army',g=>[g.stats.sailed||0,1]],['Capture a castle',g=>[g.stats.conquered||0,1]]]},
+ {n:'Island Realm',seed:7606,diff:1,days:170,map:'archipelago',
+  intro:'Your realm is an island. The only road is the sea. Build two Ports, sail armies to the neighbouring islands, capture a rival castle and hold 800 gold.',
+  bonus:{wood:150,stone:100,gold:150,iron:40},
+  obj:[['Build 2 Ports',g=>[g.kingdoms[0].bld.filter(b=>b.type==='port').length,2]],['Capture a castle',g=>[g.stats.conquered||0,1]],['Hold 800 gold',g=>[Math.floor(g.kingdoms[0].res.gold),800]]]},
+ {n:'River of Gold',seed:7707,diff:1,days:150,map:'river',peace:true,
+  intro:'A great river divides the land and trade flows across its fords. Open 3 trade routes, claim 5 villages and complete one of the realm\'s quests.',
+  bonus:{stone:120,gold:100},
+  obj:[['Open 3 trade routes',g=>[g.routes.filter(r=>r.owner===0).length,3]],['Claim 5 villages',g=>[g.stats.villages||0,5]],['Complete a quest',g=>[g.stats.quests||0,1]]]},
+ {n:'The Last Stand',seed:7808,diff:2,days:105,ch:'survive',
+  intro:'Wave upon wave of raiders descends on your realm. Reach Castle level 3, keep 20 soldiers and survive until day 100.',
+  bonus:{gold:200,wood:120,stone:100,iron:60},
+  obj:[['Castle level 3',g=>[castleLvl(g.kingdoms[0]),3]],['Keep 20 soldiers',g=>[soldiers(g.kingdoms[0]),20]],['Survive to day 100',g=>[g.won&&g.won.survival?1:0,1]]]},
  {n:'Crown of Four Realms',seed:7505,diff:2,days:260,
   intro:'The final test on Hard: unite or conquer. Win any victory - Conquest, Prosperity, Scholar or Diplomacy - before day 260.',
   bonus:{gold:150,wood:80,stone:60,iron:30},
@@ -1820,7 +1939,7 @@ function campSave(c){try{localStorage.setItem('ak_camp',JSON.stringify(c));}catc
 function campObjs(g){const m=MISSIONS[g.camp.m];return m.obj.map(o=>{const r=o[1](g);return {text:o[0],cur:Math.min(r[0],r[1]),max:r[1],done:r[0]>=r[1]};});}
 function campStart(i){
  const m=MISSIONS[i];
- newGame({name:'Aurelia',seed:m.seed,diff:m.diff,tutorial:!!m.tut,camp:{m:i,start:0,limit:m.days,state:'run'}});
+ newGame({name:'Aurelia',seed:m.seed,diff:m.diff,tutorial:!!m.tut,map:m.map,ch:m.ch,camp:{m:i,start:0,limit:m.days,state:'run'}});
  const k=G.kingdoms[0];for(const r in m.bonus)k.res[r]+=m.bonus[r];
  if(m.peace){for(let i2=1;i2<4;i2++){G.op[i2][0]=Math.max(G.op[i2][0],25);G.kingdoms[i2].known=true;}}
  return G;
@@ -2162,7 +2281,7 @@ const TABS=[['build','Build','b'],['army','Army','r'],['kingdom','Kingdom','k'],
 function visTabs(){return UI.simple?TABS.slice(0,2):TABS;}
 function renderTabs(){
  if(!visTabs().some(t=>t[0]===UI.tab))UI.tab='build';
- $('tabs').innerHTML=visTabs().map(t=>'<button class="tab '+(UI.tab===t[0]?'on':'')+'" data-act="tab" data-t="'+t[0]+'" title="Hotkey: '+t[2].toUpperCase()+'">'+t[1]+'</button>').join('');
+ $('tabs').innerHTML=visTabs().map(t=>'<button class="tab '+(UI.tab===t[0]?'on':'')+'" data-act="tab" data-t="'+t[0]+'" title="Hotkey: '+t[2].toUpperCase()+'"><i>'+(TABGLYPH[t[0]]||'*')+'</i><span>'+t[1]+'</span></button>').join('');
  const body=$('tabBody'),st=body.scrollTop,f={build:tabBuild,army:tabArmy,kingdom:tabKingdom,tech:tabTech,diplo:tabDiplo,market:tabMarket}[UI.tab];
  const key=UI.tab;body.innerHTML=f();if(UI._lastTab===key)body.scrollTop=st;UI._lastTab=key;
 }
@@ -2267,6 +2386,7 @@ const PH=['Dawn','Day','Dusk','Night'];
 function renderLog(){
  $('log').innerHTML=G.log.slice(0,50).map(l=>'<div class="'+l.cls+'"><span class="t">D'+(Math.floor(l.t/4)+1)+' '+PH[l.t%4].slice(0,2)+'</span> '+esc(l.msg)+'</div>').join('');
 }
+const TABGLYPH={build:'^^',army:'+|',world:'~o',kingdom:'<>',tech:'*',diplo:'&',diplomacy:'&',market:'$'};
 const TUT=[
  ['Welcome, sovereign! Drag the map or use WASD to look around. Click your CASTLE (the |>^^<| keep at the centre of your tinted land).',()=>UI.sel&&UI.sel.t==='castle'&&selObj()&&selObj().owner===0],
  ['Open the BUILD tab, press Build on FARM, then click a tinted grass tile near the castle. Farms feed your people.',()=>cnt(G.kingdoms[0]).farm>=1],
@@ -2395,20 +2515,24 @@ function showMenu(){
  showModal({title:'MENU',html:'<div class="sub center">The game autosaves every day to this browser (if storage is allowed).</div>',buttons:[
   {label:'Save game',fn:doSave},{label:'Load game',fn:()=>doLoad()},{label:'Load autosave',fn:()=>doLoad('askingdoms_auto')},
   {label:'Interface: '+(UI.simple?'SIMPLE':'FULL')+' (switch)',fn:()=>{UI.simple=!UI.simple;saveSet();if(G.tut)G.tut.step=0;renderAll();log('Interface set to '+(UI.simple?'Simple (fewer tabs and buildings).':'Full (tech, market, diplomacy, taxes).'),'info');}},{label:'Battles: '+(UI.tactical?'TACTICAL':'AUTO')+' (switch)',fn:()=>{UI.tactical=!UI.tactical;saveSet();log('Battles are now '+(UI.tactical?'played turn by turn.':'resolved automatically.'),'info');}},
-  {label:'Sound: '+(UI.mute?'OFF':'ON')+' (switch)',fn:()=>{UI.mute=!UI.mute;saveSet();renderAll();}},{label:'Touch buttons: '+(UI.touch?'ON':'OFF')+' (switch)',fn:()=>{UI.touch=!UI.touch;saveSet();touchbar();}},{label:'Statistics',fn:showStats},
+  {label:'Sound: '+(UI.mute?'OFF':'ON')+' (switch)',fn:()=>{UI.mute=!UI.mute;saveSet();renderAll();}},{label:'Touch buttons: '+(UI.touch?'ON':'OFF')+' (switch)',fn:()=>{UI.touch=!UI.touch;saveSet();touchbar();}},{label:'Statistics',fn:showStats},{label:'Accessibility',fn:showAccess},{label:'Music: '+(UI.music?'ON':'OFF')+' (switch)',fn:()=>ACT.musictoggle()},
   {label:'Export save text',fn:showExport},{label:'Import save text',fn:showImport},{label:'Manual',fn:showHelp},{label:'New game',cls:'bad',fn:showTitle},{label:'Resume',cls:'gold'}]});
 }
 /* ====================== TITLE / HELP / NEW GAME ====================== */
 function showTitle(){
  const has=lsGet()||lsGet('askingdoms_auto');
  const html='<div class="row" style="justify-content:center;gap:14px;margin-top:6px"><label>Realm name <input type="text" id="nm" value="'+esc(G&&G.name||'Aurelia')+'" maxlength="18" size="14"></label><label>World seed <input type="text" id="sd" placeholder="random" size="10"></label></div>'+
+  '<div class="row" style="justify-content:center;margin-top:6px;gap:12px"><label>Map <select id="mp"><option value="standard">Standard</option><option value="continents">Two continents</option><option value="river">River</option><option value="archipelago">Archipelago (ships!)</option></select></label><label>World <select id="sz"><option value="normal">Normal</option><option value="large">Large</option></select></label><label>Mode <select id="ch"><option value="">Normal game</option><option value="survive">Survive 100 days</option><option value="sandbox">Sandbox (no raiders)</option></select></label></div>'+
   '<div class="row" style="justify-content:center;margin-top:6px">'+DIFFS.map((d,i)=>'<label><input type="radio" name="df" value="'+i+'" '+(i===1?'checked':'')+'> '+d.n+'</label>').join('&nbsp;&nbsp;')+'</div>'+
   '<div class="row" style="justify-content:center;margin-top:6px;gap:14px"><label><input type="checkbox" id="tt" checked> Guided tutorial</label><label><input type="checkbox" id="sm" '+(UI.simple?'checked':'')+'> Simple mode</label><label><input type="checkbox" id="tb" '+(UI.tactical?'checked':'')+'> Play battles turn by turn</label></div>'+
   '<div class="sub center" style="margin-top:8px">Build a kingdom, raise armies, outwit three AI realms, and take their castles.<br>Win by capturing every rival castle, or by growing a rich kingdom. Simple mode hides the advanced systems (you can switch in the Menu).</div>';
  const buttons=[{label:'Begin Reign',cls:'gold',fn:()=>{
   const nm=($('nm').value||'Aurelia').trim().slice(0,18),sd=$('sd').value.trim();
   const df=+(document.querySelector('input[name=df]:checked')||{value:1}).value;
-  UI.simple=$('sm').checked;UI.tactical=$('tb').checked;saveSet();startNew({name:nm,seed:sd,diff:df,tutorial:$('tt').checked});}}];
+  UI.simple=$('sm').checked;UI.tactical=$('tb').checked;saveSet();
+  let mp=$('mp').value,sz=$('sz').value,sdv=sd;const m=/^(\w+):(standard|continents|river|archipelago):(normal|large)$/.exec(sd);if(m){sdv=m[1];mp=m[2];sz=m[3];}
+  startNew({name:nm,seed:sdv,diff:df,map:mp,size:sz,ch:$('ch').value||null,tutorial:$('tt').checked});}}];
+ if(typeof dailyButton==='function')buttons.push(dailyButton());
  if(has)buttons.push({label:'Continue saved game',fn:()=>{if(!doLoad())doLoad('askingdoms_auto');}});
  buttons.push({label:'Campaign',cls:'gold',fn:()=>showCampaign()});
  buttons.push({label:'How to play',fn:()=>showHelp(showTitle)});
@@ -2440,7 +2564,7 @@ function showGameOver(){
  showModal({title:'YOUR KINGDOM HAS FALLEN',big:bigText('DEFEAT'),bigCls:'red',art:SCN.defeat,text:'The last castle has been taken. Your banners burn and the realm passes into history.\n\nSurvived '+(Math.floor(G.turn/4)+1)+' days - battles won '+G.stats.won+'/'+G.stats.battles+'.',buttons:[{label:'New game',cls:'gold',fn:showTitle},{label:'Load save',fn:()=>doLoad()},{label:'Keep watching'}]});
 }
 function showVictory(v){
- const names={conquest:'CONQUEST - every rival has fallen!',prosperity:'PROSPERITY - a golden age blesses your realm!',scholar:'SCHOLAR - all knowledge is yours!',diplomacy:'DIPLOMACY - the realms stand united under your banner!'};
+ const names={survival:'SURVIVAL - your realm endured the storm!',conquest:'CONQUEST - every rival has fallen!',prosperity:'PROSPERITY - a golden age blesses your realm!',scholar:'SCHOLAR - all knowledge is yours!',diplomacy:'DIPLOMACY - the realms stand united under your banner!'};
  UI.speed=0;
  showModal({title:'VICTORY ACHIEVED',big:bigText('VICTORY'),art:SCN.victory,text:names[v]+'\n\nDay '+(Math.floor(G.turn/4)+1)+'. You may keep playing to pursue other victories.',buttons:[{label:'Keep playing',cls:'gold'},{label:'New game',fn:showTitle}]});
 }
@@ -2796,7 +2920,7 @@ const _rt=renderTabs;
 renderTabs=function(){
  if(!visTabs().some(t=>t[0]===UI.tab))UI.tab='build';
  if(UI.tab!=='world')return _rt();
- $('tabs').innerHTML=visTabs().map(t=>'<button class="tab '+(UI.tab===t[0]?'on':'')+'" data-act="tab" data-t="'+t[0]+'" title="Hotkey: '+t[2].toUpperCase()+'">'+t[1]+'</button>').join('');
+ $('tabs').innerHTML=visTabs().map(t=>'<button class="tab '+(UI.tab===t[0]?'on':'')+'" data-act="tab" data-t="'+t[0]+'" title="Hotkey: '+t[2].toUpperCase()+'"><i>'+(TABGLYPH[t[0]]||'*')+'</i><span>'+t[1]+'</span></button>').join('');
  const body=$('tabBody'),st=body.scrollTop;body.innerHTML=tabWorld();if(UI._lastTab==='world')body.scrollTop=st;UI._lastTab='world';
 };
 function tabWorld(){
@@ -3012,13 +3136,14 @@ function stageHtml(B){
 function updateStage(){const el=$('bstage');if(el&&UI.battle)el.innerHTML=stageHtml(UI.battle);}
 /* ---------- animation timer ---------- */
 setInterval(()=>{
+ if(UI.rm)return;
  ANIM++;
  if(!G||document.hidden)return;
  if(UI.battle){UI.bframe=(UI.bframe||0)+1;updateStage();return;}
  if(UI.modal)return;
  try{lifeTick();renderMap();}catch(e){}
 },450);
-setInterval(()=>{if(UI.battle){UI.bframe=(UI.bframe||0)+1;updateStage();}},150);
+setInterval(()=>{if(UI.rm)return;if(UI.battle){UI.bframe=(UI.bframe||0)+1;updateStage();}},150);
 /* ---------- touch controls ---------- */
 function touchbar(){
  let el=$('touchbar');
@@ -3078,6 +3203,156 @@ document.addEventListener('pointerdown',()=>{if(!UI.mute)audioCtx();},{once:true
  const _sv=showVictory;showVictory=function(v){sfx('victory');_sv(v);};
  const _sg=showGameOver;showGameOver=function(){sfx('defeat');_sg();};
 })();
+/* ====================== UI5: quests UI, challenges, daily, music, accessibility ====================== */
+/* ---------- settings load/save (extends ui4) ---------- */
+const KCOL_ORIG=KCOL.slice(),KCOL_CB=['#f0e442','#d55e00','#56b4e9','#cc79a7','#999999'];
+(function(){try{const v=localStorage.getItem('ak_set');if(v){const o=JSON.parse(v);UI.hc=!!o.hc;UI.big=!!o.big;UI.cb=!!o.cb;UI.rm=!!o.rm;UI.music=o.mu!==false;}else UI.music=true;}catch(e){UI.music=true;}})();
+saveSet=function(){try{localStorage.setItem('ak_set',JSON.stringify({s:UI.simple,t:UI.tactical,z:UI.zoom,m:UI.mute,tc:UI.touch,hc:UI.hc,big:UI.big,cb:UI.cb,rm:UI.rm,mu:UI.music}));}catch(e){}};
+function applyA11y(){
+ document.body.classList.toggle('hc',!!UI.hc);document.body.classList.toggle('big',!!UI.big);document.body.classList.toggle('rm',!!UI.rm);
+ KCOL.splice(0,5,...(UI.cb?KCOL_CB:KCOL_ORIG));
+ if(typeof G!=='undefined'&&G&&G.kingdoms)for(const k of G.kingdoms)k.col=KCOL[k.id];
+}
+if(document.body)applyA11y();else window.addEventListener('DOMContentLoaded',applyA11y);
+function measure(){
+ const fs=parseFloat(getComputedStyle($('map')).fontSize)||15;
+ const p=document.createElement('pre');p.style.cssText='position:absolute;visibility:hidden;font-size:'+fs+'px;line-height:1.12;margin:0';
+ p.textContent=('MMMMMMMMMM'.repeat(5)+'\n').repeat(4)+'M';$('mapWrap').appendChild(p);
+ const r=p.getBoundingClientRect();UI.cw=2*UI.zoom*(r.width/50||9);UI.ch=UI.zoom*(r.height/5||17);p.remove();
+}
+function showAccess(){
+ const on=v=>v?'ON':'OFF';
+ const tg=(label,key,desc)=>({label:label+': '+on(UI[key]),fn:()=>{UI[key]=!UI[key];saveSet();applyA11y();if(key==='big'||key==='hc'){fitMap();}renderAll();showAccess();}});
+ showModal({title:'ACCESSIBILITY',html:'<div style="text-align:left;line-height:1.6"><b>High contrast</b> - brighter text and map.<br><b>Large text</b> - bigger interface and map text.<br><b>Colour-blind palette</b> - kingdom colours chosen to stay distinct for all common types of colour blindness.<br><b>Reduce motion</b> - stops the animated map life, water shimmer and battle effects.<br><b>Music / Sound</b> - separate switches.</div>',
+  buttons:[tg('High contrast','hc'),tg('Large text','big'),tg('Colour-blind palette','cb'),tg('Reduce motion','rm'),
+   {label:'Music: '+on(UI.music),fn:()=>{ACT.musictoggle();showAccess();}},{label:'Sound: '+on(!UI.mute),fn:()=>{UI.mute=!UI.mute;saveSet();renderAll();showAccess();}},{label:'Done',cls:'gold'}]});
+}
+/* ---------- music ---------- */
+const MUSIC={next:0,step:0,bar:0,g:null};
+function musicNode(){const ac=audioCtx();if(!ac)return null;if(!MUSIC.g){MUSIC.g=ac.createGain();MUSIC.g.gain.value=.5;MUSIC.g.connect(MG);}return ac;}
+function mnote(f,t,d,type,v){
+ const ac=AC;if(!ac||!MUSIC.g)return;
+ try{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.08,d*.3));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(MUSIC.g);o.start(t);o.stop(t+d+.05);}catch(e){}
+}
+function mdrum(t,v,hat){
+ const ac=AC;if(!ac||!MUSIC.g)return;
+ try{const n=Math.floor(ac.sampleRate*(hat?.04:.15)),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type=hat?'highpass':'lowpass';f.frequency.value=hat?6000:180;g.gain.value=v;s.connect(f);f.connect(g);g.connect(MUSIC.g);s.start(t);}catch(e){}
+}
+const DOR=[0,2,3,5,7,9,10,12,14,15],ROOTS=[0,-2,-4,-2,0,-5,-4,-7],hz=s=>146.83*Math.pow(2,s/12);
+function musicTick(){
+ if(UI.mute||!UI.music||document.hidden||!AC)return;
+ const ac=musicNode();if(!ac)return;
+ const battle=!!UI.battle,dur=battle?.24:.46;
+ if(MUSIC.next<ac.currentTime)MUSIC.next=ac.currentTime+.1;
+ while(MUSIC.next<ac.currentTime+.8){
+  const t=MUSIC.next,st=MUSIC.step%8,root=ROOTS[MUSIC.bar%ROOTS.length];
+  if(st===0){
+   for(const iv of [0,3,7])mnote(hz(root+iv),t,battle?1.4:3.6,'sine',battle?.05:.07);
+   mnote(hz(root-12),t,battle?.6:2.2,'triangle',.12);
+  }
+  if(st===4)mnote(hz(root-12+(battle?0:7)),t,battle?.3:1.4,'triangle',.09);
+  if(battle){if(st%2===0)mnote(hz(root-12),t,.2,'triangle',.12);if(st===0||st===4)mdrum(t,.22,false);else if(st%2)mdrum(t,.05,true);}
+  if(Math.random()<(battle?.65:.5)){
+   const d=DOR[Math.floor(Math.random()*DOR.length)];
+   mnote(hz(root+d+12),t,battle?.3:.9,battle?'square':'triangle',battle?.03:.05);
+  }
+  MUSIC.next+=dur;MUSIC.step++;if(MUSIC.step%8===0)MUSIC.bar++;
+ }
+}
+setInterval(musicTick,180);
+ACT.musictoggle=function(){UI.music=!UI.music;saveSet();if(UI.music){audioCtx();MUSIC.next=0;}renderAll();};
+ACT.access=function(){showAccess();};
+/* ---------- quests UI ---------- */
+function questsHtml(){
+ const qs=(G.quests||[]).filter(q=>!q.done);if(!qs.length&&!(G.quests||[]).length)return '';
+ let h='<div class="card"><div class="row"><h4>QUESTS</h4><span class="spacer"></span><span class="sub">'+(G.stats.quests||0)+' completed</span></div>';
+ if(!qs.length)h+='<div class="sub">No active quests. Explore villages, ruins, camps and ports to find more.</div>';
+ for(const q of qs){const d=QDEF[q.k];
+  h+='<div style="margin:4px 0"><b class="gold">'+esc(d.n)+'</b> <span class="sub">step '+(q.s+1)+'/'+d.steps.length+'</span><div>'+esc(questText(q))+'</div>'+
+   (q.tx!=null?'<button data-act="qgo" data-x="'+q.tx+'" data-y="'+q.ty+'">Show on map</button>':'')+'</div>';}
+ return h+'</div>';
+}
+ACT.qgo=function(d){UI.tab='world';centerOn(+d.x,+d.y);UI.hover={x:+d.x,y:+d.y};renderAll();log('Quest target at ('+d.x+','+d.y+').','info');};
+const _tw=tabWorld;
+tabWorld=function(){return questsHtml()+_tw();};
+function challCard(){
+ const ch=G.mode&&G.mode.ch,day=Math.floor(G.turn/4);
+ if(ch==='survive')return '<div class="card"><b class="gold">SURVIVE</b> day '+day+' / 100 <span class="sub">raids are fiercer and more frequent</span></div>';
+ if(ch==='sandbox')return '<div class="card"><b class="gold">SANDBOX</b> <span class="sub">no raiders - build, trade and explore in peace</span></div>';
+ if(G.mode&&G.mode.daily)return '<div class="card"><b class="gold">DAILY CHALLENGE</b> <span class="sub">seed '+G.mode.daily+' - win any victory</span></div>';
+ return '';
+}
+const _rs5=renderSel;
+renderSel=function(){_rs5();const el=$('sel');const c=challCard();
+ if(c)el.insertAdjacentHTML('afterbegin',c);
+ const q=(G.quests||[]).filter(q=>!q.done);
+ if(q.length&&UI.tab!=='world')el.insertAdjacentHTML('beforeend','<div class="card"><b class="gold">QUEST</b> '+esc(QDEF[q[0].k].n)+'<div class="sub">'+esc(questText(q[0]))+'</div></div>');
+};
+/* ---------- daily challenge ---------- */
+const DAILY_MAPS=['standard','river','continents','archipelago'];
+function dailyId(){const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();}
+function dailyBest(){try{const o=JSON.parse(localStorage.getItem('ak_daily')||'{}');return o[dailyId()];}catch(e){return null;}}
+function dailyButton(){
+ const id=dailyId(),b=dailyBest();
+ return {label:'Daily challenge'+(b?' (won day '+b+')':''),cls:'gold',fn:()=>{
+  UI.simple=true;UI.tactical=false;saveSet();
+  startNew({name:'Aurelia',seed:id,diff:1,map:DAILY_MAPS[id%4],size:'normal',ch:null,daily:id,tutorial:false});}};
+}
+(function(){
+ const _sv=showVictory;
+ showVictory=function(v){
+  if(G.mode&&G.mode.daily){try{const o=JSON.parse(localStorage.getItem('ak_daily')||'{}');const d=Math.floor(G.turn/4)+1;if(!o[G.mode.daily]||d<o[G.mode.daily])o[G.mode.daily]=d;localStorage.setItem('ak_daily',JSON.stringify(o));}catch(e){}}
+  _sv(v);
+ };
+})();
+/* ---------- menu / top bar / stats additions ---------- */
+const _rt5=renderTop;
+renderTop=function(){_rt5();
+ $('menubar').insertAdjacentHTML('afterbegin','<button data-act="musictoggle" title="Music on/off">'+(UI.music&&!UI.mute?'Music on':'Music off')+'</button><button data-act="access" title="Accessibility options">Access</button>');
+};
+const _sm=showMenu;
+showMenu=function(){_sm();};
+(function(){
+ const _ss=showStats;
+ showStats=function(){
+  _ss();
+  const m=G.mode||{},code=G.seed+':'+(m.map||'standard')+':'+(m.size||'normal');
+  const box=document.querySelector('#modal');
+  if(box){const div=document.createElement('div');div.className='sub';div.style.marginTop='6px';div.innerHTML='Share this world: seed code <b class="gold" style="user-select:all">'+esc(code)+'</b> (paste it into the World seed box on the title screen). Quests completed: <b>'+(G.stats.quests||0)+'</b>.';
+   const target=box.querySelector('div[style*="max-height"]');if(target)target.appendChild(div);}
+ };
+})();
+/* ---------- tidier layout: More menu, advisor pop-up, overview toggle ---------- */
+const _rt7=renderTop;
+renderTop=function(){
+ _rt7();
+ const items=[['zoom','Zoom '+UI.zoom+'x (Z)'],['stats','Statistics (I)'],['musictoggle','Music: '+(UI.music&&!UI.mute?'on':'off')],['sndtoggle','Sound: '+(UI.mute?'off':'on')],['access','Accessibility'],['touchtoggle','Touch buttons: '+(UI.touch?'on':'off')],['minihide','Overview map: '+(document.body.classList.contains('nomini')?'hidden':'shown')],['help','Help / manual']];
+ const open=UI.moreOpen;
+ $('menubar').innerHTML='<button data-act="qsave" title="Save to this browser">Save</button><button data-act="menu">Menu</button><button data-act="more" id="moreBtn" class="'+(open?'on':'')+'">More &#9662;</button>'+
+  '<div id="morePop" class="'+(open?'on':'')+'">'+items.map(i=>'<button data-act="'+i[0]+'">'+i[1]+'</button>').join('')+'</div>';
+ const tp=$('touchbar');if(tp){const b=tp.querySelector('[data-act=tplay]');if(b)b.textContent=UI.speed?'||':'>';}
+};
+ACT.more=function(){UI.moreOpen=!UI.moreOpen;renderAll();};
+ACT.minihide=function(){document.body.classList.toggle('nomini');renderAll();};
+ACT.adv=function(){UI.advOpen=!UI.advOpen;renderAll();};
+document.addEventListener('click',e=>{
+ if(!UI.moreOpen)return;
+ const inside=e.target.closest&&e.target.closest('#morePop');
+ if(!e.target.closest('#moreBtn')){UI.moreOpen=false;if(inside)setTimeout(()=>renderAll(),0);else renderAll();}
+},true);
+const _rtut=renderTut;
+renderTut=function(){
+ _rtut();
+ const T=G.tut,on=!!(T&&T.on&&T.step<TUTL().length),n=on?0:advisorTips().length;
+ if(on&&UI._ts!==T.step){UI._ts=T.step;UI.advOpen=true;}
+ if(!on&&UI._ts!=null){UI._ts=null;UI.advOpen=false;}
+ const b=$('advBtn');b.textContent=on?'Tutorial '+(T.step+1)+'/'+TUTL().length:'Advisor'+(n?' ('+n+')':'');b.className=(on||n)?'gold':'';
+ $('advPop').classList.toggle('on',!!UI.advOpen);
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.advOpen&&!UI.modal){UI.advOpen=false;renderAll();}});
 
 </script>
 </body>
